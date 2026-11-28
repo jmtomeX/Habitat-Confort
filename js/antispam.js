@@ -1,17 +1,19 @@
 /* =========================================================
    ANTISPAM del formulario de contacto
    Tres capas:
-   1) hCaptcha: lo verifica Web3Forms en su servidor (gratis).
-      Hay que activarlo en el panel de Web3Forms (app.web3forms.com).
-   2) Honeypot "botcheck": campo oculto que solo rellenan los bots
-      (Web3Forms descarta esos envíos).
+   1) Google reCAPTCHA v2 («No soy un robot»): EmailJS verifica el
+      token en su servidor y no envía el correo si no es válido.
+      Hay que activarlo en la plantilla de EmailJS (pestaña Settings)
+      con la clave SECRETA de reCAPTCHA.
+   2) Honeypot "botcheck": campo oculto que solo rellenan los bots.
+      Si viene marcado, el envío se descarta sin avisar al bot.
    3) Tiempo mínimo: un envío hecho a los pocos segundos de cargar
       la página suele ser un bot.
    ========================================================= */
 (function () {
-  // Clave pública de hCaptcha para el plan gratuito de Web3Forms (de su documentación).
-  // Con un plan de pago de Web3Forms puedes usar tu propia clave.
-  const HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
+  // Clave de SITIO (pública) de reCAPTCHA v2 «Casilla No soy un robot».
+  // Se crea en https://www.google.com/recaptcha/admin añadiendo tu dominio.
+  const RECAPTCHA_SITEKEY = "TU_RECAPTCHA_SITE_KEY";
   const TIEMPO_MINIMO_MS = 4000;
 
   const inicio = Date.now();
@@ -19,28 +21,34 @@
   let widgetId = null;
   let config = { idioma: "es", tema: "light" };
 
-  // Pinta (o vuelve a pintar) el widget con el idioma y el tema actuales
+  const configurado = () => RECAPTCHA_SITEKEY && RECAPTCHA_SITEKEY !== "TU_RECAPTCHA_SITE_KEY";
+
+  // Pinta (o vuelve a pintar) el widget con el tema actual.
+  // reCAPTCHA no permite cambiar el tema de un widget ya pintado:
+  // se crea uno nuevo en un hueco nuevo.
   function pintar() {
-    if (!window.hcaptcha || !contenedor) return;
-    if (widgetId !== null && typeof hcaptcha.remove === "function") {
-      try { hcaptcha.remove(widgetId); } catch { /* ya eliminado */ }
-    }
+    if (!window.grecaptcha || !contenedor) return;
     contenedor.innerHTML = "";
     const hueco = document.createElement("div");
     contenedor.appendChild(hueco);
-    widgetId = hcaptcha.render(hueco, {
-      sitekey: HCAPTCHA_SITEKEY,
-      hl: config.idioma,
-      theme: config.tema,
+    widgetId = grecaptcha.render(hueco, {
+      sitekey: RECAPTCHA_SITEKEY,
+      theme: config.tema === "dark" ? "dark" : "light",
     });
   }
 
-  // Callback global que llama hCaptcha cuando su script termina de cargar
-  window.alCargarHcaptcha = pintar;
+  // Callback global que llama reCAPTCHA cuando su script termina de cargar
+  window.alCargarRecaptcha = pintar;
 
   function cargarScript() {
+    if (!configurado()) {
+      console.info("[antispam] Falta la clave de sitio de reCAPTCHA (RECAPTCHA_SITEKEY en js/antispam.js).");
+      contenedor?.classList.add("captcha--error");
+      return;
+    }
+    // El idioma se fija al cargar el script (cada idioma tiene su propia página)
     const s = document.createElement("script");
-    s.src = "https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&onload=alCargarHcaptcha";
+    s.src = `https://www.google.com/recaptcha/api.js?render=explicit&onload=alCargarRecaptcha&hl=${encodeURIComponent(config.idioma)}`;
     s.async = true;
     s.defer = true;
     s.onerror = () => { contenedor?.classList.add("captcha--error"); };
@@ -55,24 +63,24 @@
       cargarScript();
     },
 
-    // Cambiar idioma o tema (vuelve a pintar el widget)
+    // Cambiar el tema (vuelve a pintar el widget)
     actualizar(opciones = {}) {
       const nuevo = { ...config, ...opciones };
-      if (nuevo.idioma === config.idioma && nuevo.tema === config.tema) return;
+      if (nuevo.tema === config.tema) return;
       config = nuevo;
       pintar();
     },
 
     // Respuesta del captcha ("" si aún no se ha resuelto o no ha cargado)
     token() {
-      if (!window.hcaptcha || widgetId === null) return "";
-      try { return hcaptcha.getResponse(widgetId) || ""; } catch { return ""; }
+      if (!window.grecaptcha || widgetId === null) return "";
+      try { return grecaptcha.getResponse(widgetId) || ""; } catch { return ""; }
     },
 
     // Tras cada envío el token caduca: hay que reiniciar el widget
     reiniciar() {
-      if (window.hcaptcha && widgetId !== null) {
-        try { hcaptcha.reset(widgetId); } catch { /* sin widget */ }
+      if (window.grecaptcha && widgetId !== null) {
+        try { grecaptcha.reset(widgetId); } catch { /* sin widget */ }
       }
     },
 
@@ -81,9 +89,14 @@
       return Date.now() - inicio >= TIEMPO_MINIMO_MS;
     },
 
+    // ¿Ha marcado el bot la casilla trampa?
+    esBot(formulario) {
+      return Boolean(formulario.querySelector('input[name="botcheck"]')?.checked);
+    },
+
     // ¿Ha cargado el captcha? (p. ej. bloqueado por un bloqueador de anuncios)
     disponible() {
-      return Boolean(window.hcaptcha) && widgetId !== null;
+      return Boolean(window.grecaptcha) && widgetId !== null;
     },
   };
 })();

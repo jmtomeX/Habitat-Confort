@@ -330,7 +330,7 @@
           <p class="form__status" id="contactStatus" role="status" aria-live="polite"></p>
 
           <div class="legal-info">
-            <p><b>Arduraduna:</b> Habitat Confort. <b>Helburua:</b> zure eskaerari erantzutea eta eskatutako aurrekontua bidaltzea. <b>Legitimazioa:</b> zure baimena. <b>Hartzaileak:</b> ez zaie daturik lagatzen hirugarrenei, formularioaren zerbitzua ematen duten hornitzaileei izan ezik (Web3Forms eta hCaptcha). <b>Eskubideak:</b> sarbidea, zuzenketa, ezabatzea eta beste batzuk, <a href="../privacidad.html?lang=eu" target="_blank" rel="noopener">pribatutasun-politikan</a> azaltzen den bezala.</p>
+            <p><b>Arduraduna:</b> Habitat Confort. <b>Helburua:</b> zure eskaerari erantzutea eta eskatutako aurrekontua bidaltzea. <b>Legitimazioa:</b> zure baimena. <b>Hartzaileak:</b> ez zaie daturik lagatzen hirugarrenei, formularioaren zerbitzua ematen duten hornitzaileei izan ezik (EmailJS eta Google reCAPTCHA). <b>Eskubideak:</b> sarbidea, zuzenketa, ezabatzea eta beste batzuk, <a href="../privacidad.html?lang=eu" target="_blank" rel="noopener">pribatutasun-politikan</a> azaltzen den bezala.</p>
           </div>
         </form>
       </div>
@@ -359,6 +359,8 @@
 
   <script src="../js/cookies.js"></script>
   <script src="../js/antispam.js"></script>
+  <!-- SDK de EmailJS: envía el formulario por correo -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>

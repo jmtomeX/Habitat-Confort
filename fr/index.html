@@ -330,7 +330,7 @@
           <p class="form__status" id="contactStatus" role="status" aria-live="polite"></p>
 
           <div class="legal-info">
-            <p><b>Responsable :</b> Habitat Confort. <b>Finalité :</b> répondre à votre demande et vous envoyer le devis demandé. <b>Base juridique :</b> votre consentement. <b>Destinataires :</b> aucune cession à des tiers, sauf aux prestataires du formulaire (Web3Forms et hCaptcha). <b>Droits :</b> accès, rectification, effacement et autres, comme expliqué dans la <a href="../privacidad.html?lang=fr" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
+            <p><b>Responsable :</b> Habitat Confort. <b>Finalité :</b> répondre à votre demande et vous envoyer le devis demandé. <b>Base juridique :</b> votre consentement. <b>Destinataires :</b> aucune cession à des tiers, sauf aux prestataires du formulaire (EmailJS et Google reCAPTCHA). <b>Droits :</b> accès, rectification, effacement et autres, comme expliqué dans la <a href="../privacidad.html?lang=fr" target="_blank" rel="noopener">politique de confidentialité</a>.</p>
           </div>
         </form>
       </div>
@@ -359,6 +359,8 @@
 
   <script src="../js/cookies.js"></script>
   <script src="../js/antispam.js"></script>
+  <!-- SDK de EmailJS: envía el formulario por correo -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@5/dist/email.min.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>

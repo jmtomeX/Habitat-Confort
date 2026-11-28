@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-28T07:30:06.969Z",
+        "reason": "assistant: Inter es la tipografía de marca ya definida en css/estilos.css; las plantillas de correo la reutilizan para coincidir con la web"
+      }
+    ]
+  }
+}

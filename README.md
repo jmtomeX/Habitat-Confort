@@ -3,7 +3,7 @@
 Web estática (HTML + CSS + JavaScript, sin compilación ni dependencias) de Habitat Confort: placas solares, aerotermia y climatización en Gipuzkoa, País Vasco francés y las Landas.
 
 - 3 idiomas: castellano (`/`), euskera (`/eu/`) y francés (`/fr/`).
-- Formulario de presupuesto que llega por **email** mediante [Web3Forms](https://web3forms.com), con antispam (hCaptcha + honeypot + tiempo mínimo).
+- Formulario de presupuesto enviado con [EmailJS](https://www.emailjs.com): **dos correos con diseño propio**, el aviso a la empresa y la confirmación al cliente en su idioma. Antispam con reCAPTCHA v2, honeypot y tiempo mínimo.
 - **Google Analytics 4** que solo se carga si el visitante acepta las cookies analíticas (banner propio con modo de consentimiento v2).
 - Tema claro/oscuro, páginas legales (privacidad y cookies) en los 3 idiomas, `sitemap.xml`, `robots.txt` y datos estructurados para Google.
 
@@ -18,9 +18,12 @@ fr/index.html       Portada en francés
 privacidad.html     Política de privacidad (ES / EU / FR en la misma página)
 cookies.html        Política de cookies (ES / EU / FR en la misma página)
 css/                estilos.css (web), privacidad.css y cookies.css (páginas legales)
-js/main.js          Formulario de contacto  → aquí va la clave de Web3Forms
+js/main.js          Formulario de contacto  → aquí van los datos de EmailJS
 js/cookies.js       Banner de cookies + GA4 → aquí va el ID de Google Analytics
-js/antispam.js      hCaptcha, honeypot y tiempo mínimo
+js/antispam.js      reCAPTCHA, honeypot y tiempo mínimo → aquí va la clave de sitio de reCAPTCHA
+emails/             Plantillas HTML de los correos (se pegan en EmailJS)
+  aviso-empresa.html         Correo que recibe Habitat Confort con cada solicitud
+  confirmacion-cliente.html  Confirmación automática al cliente (ES / EU / FR)
 js/tema.js          Tema claro / oscuro
 js/legal.js         Idioma de las páginas legales
 favicon.svg, robots.txt, sitemap.xml
@@ -32,16 +35,17 @@ favicon.svg, robots.txt, sitemap.xml
 
 | # | Qué | Dónde |
 |---|-----|-------|
-| 1 | Clave de Web3Forms | `js/main.js` → `WEB3FORMS_KEY` |
-| 2 | Activar hCaptcha en Web3Forms | Panel de Web3Forms |
-| 3 | ID de Google Analytics | `js/cookies.js` → `GA_ID` |
-| 4 | Dominio real (sustituir `www.tu-dominio.com`) | `index.html`, `eu/index.html`, `fr/index.html`, `sitemap.xml`, `robots.txt` |
-| 5 | Teléfono real (sustituir `+34 600 000 000`) | Las 3 portadas |
-| 6 | Email real (sustituir `info@tu-dominio.com`) | Las 3 portadas |
-| 7 | Dirección (sustituir `[Calle y número]`, código postal) | Las 3 portadas (bloque JSON-LD y pie) |
-| 8 | Datos de la empresa entre `[corchetes]` | `privacidad.html` y `cookies.html` (3 idiomas cada una) |
-| 9 | Revisión legal de los textos | `privacidad.html`, `cookies.html` |
-| 10 | Probar formulario, banner de cookies y Analytics en la web publicada | — |
+| 1 | Cuenta de EmailJS: servicio, plantilla y respuesta automática | Panel de EmailJS + carpeta `emails/` |
+| 2 | Datos de EmailJS | `js/main.js` → `EMAILJS` |
+| 3 | Claves de reCAPTCHA v2 | Clave de sitio en `js/antispam.js` → `RECAPTCHA_SITEKEY`; clave secreta en EmailJS |
+| 4 | ID de Google Analytics | `js/cookies.js` → `GA_ID` |
+| 5 | Dominio real (sustituir `www.tu-dominio.com`) | `index.html`, `eu/index.html`, `fr/index.html`, `sitemap.xml`, `robots.txt`, `emails/confirmacion-cliente.html` |
+| 6 | Teléfono real (sustituir `+34 600 000 000`) | Las 3 portadas y `emails/confirmacion-cliente.html` |
+| 7 | Email real (sustituir `info@tu-dominio.com`) | Las 3 portadas y `emails/confirmacion-cliente.html` |
+| 8 | Dirección (sustituir `[Calle y número]`, código postal) | Las 3 portadas (bloque JSON-LD y pie) y `emails/confirmacion-cliente.html` |
+| 9 | Datos de la empresa entre `[corchetes]` | `privacidad.html` y `cookies.html` (3 idiomas cada una) |
+| 10 | Revisión legal de los textos | `privacidad.html`, `cookies.html` |
+| 11 | Probar formulario, banner de cookies y Analytics en la web publicada | — |
 
 Los pasos están explicados abajo.
 
@@ -63,35 +67,95 @@ Y abrir <http://localhost:8000>.
 
 ---
 
-## 2. Correo: recibir los mensajes del formulario (Web3Forms)
+## 2. Correo: formulario con EmailJS (dos correos con diseño)
 
-El formulario no necesita servidor propio: envía los datos a Web3Forms y Web3Forms los reenvía por email.
+El formulario no necesita servidor propio. Al enviarlo, la web hace **una sola petición** a EmailJS, que manda dos correos:
 
-1. Entra en <https://web3forms.com> y crea una clave (**Access Key**) con el email donde quieres recibir las solicitudes (por ejemplo `info@tu-dominio.com`). Te llegará la clave a ese correo.
-2. Abre `js/main.js` y pega la clave:
+| Correo | Lo recibe | Plantilla | Asunto |
+|--------|-----------|-----------|--------|
+| Aviso de nueva solicitud | Habitat Confort | [emails/aviso-empresa.html](emails/aviso-empresa.html) | `[Aerotermia · Irun · ES] Ane Etxeberria` |
+| Confirmación «Hemos recibido tu solicitud» | El cliente, en el idioma de la página (ES/EU/FR) | [emails/confirmacion-cliente.html](emails/confirmacion-cliente.html) | `Hemos recibido tu solicitud · Habitat Confort` (traducido) |
+
+Puedes ver el diseño abriendo los archivos de `emails/` en el navegador (las `{{variables}}` aparecen tal cual hasta que EmailJS las rellena).
+
+**Plan gratuito de EmailJS:** 200 envíos al mes y 2 plantillas, y añade un pequeño pie de EmailJS en los correos. La confirmación al cliente cuenta como un envío más, así que salen **unas 100 solicitudes al mes**. Si se queda corto o quieres quitar el pie, el plan *Personal* cuesta unos 9 $/mes (consulta <https://www.emailjs.com/pricing/>).
+
+### 2.1. Crear la cuenta y conectar el buzón
+1. Regístrate en <https://www.emailjs.com>.
+2. **Email Services → Add New Service**: conecta el buzón que enviará los correos (Gmail, Outlook o, mejor, el SMTP de tu correo con dominio, ver 2.6). Apunta el **Service ID**.
+3. **Account → General**: apunta la **Public Key**.
+4. **Account → Security**: añade tu dominio a la lista de dominios permitidos (si la opción está disponible en tu plan), para que nadie use tu clave desde otra web.
+
+### 2.2. Plantilla del aviso a la empresa
+**Email Templates → Create New Template**. Llámala «Solicitud web» y apunta su **Template ID**.
+
+- **Content → Edit Content → Code editor:** borra lo que haya y pega el contenido completo de `emails/aviso-empresa.html`.
+- Campos de la plantilla:
+
+| Campo | Valor |
+|-------|-------|
+| Subject | `[{{tipo}} · {{localidad}} · {{idioma_codigo}}] {{name}}` |
+| To Email | Tu email (p. ej. `info@tu-dominio.com`) |
+| From Name | `Web Habitat Confort` |
+| Reply To | `{{email}}` (al pulsar «Responder» contestas directamente al cliente) |
+
+### 2.3. Respuesta automática al cliente
+En la **misma plantilla**, pestaña **Auto-Reply → Enable Auto-Reply**:
+
+- **Content → Code editor:** pega el contenido de `emails/confirmacion-cliente.html`. **Antes**, cambia en ese archivo el teléfono, el email, la dirección y el dominio de prueba.
+- Campos:
+
+| Campo | Valor |
+|-------|-------|
+| Subject | `{{c_asunto}}` |
+| To Email | `{{email}}` |
+| From Name | `Habitat Confort` |
+| Reply To | Tu email (p. ej. `info@tu-dominio.com`) |
+
+Los textos de este correo llegan ya traducidos desde `js/main.js` (objeto `CORREO_CLIENTE`): si quieres cambiar la redacción, se cambia allí, en los tres idiomas.
+
+### 2.4. Antispam: reCAPTCHA v2
+EmailJS solo admite **reCAPTCHA v2** («No soy un robot»).
+
+1. Entra en <https://www.google.com/recaptcha/admin> → crea un sitio de tipo **reCAPTCHA v2 → Casilla «No soy un robot»**. Añade tu dominio y también `localhost` para probar en local.
+2. Copia la **clave de sitio** (pública) en `js/antispam.js`:
    ```js
-   const WEB3FORMS_KEY = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
+   const RECAPTCHA_SITEKEY = "6Lc...";
    ```
-   Es una clave pública: está pensada para ir en el código de la web, no es un secreto.
-3. En el panel <https://app.web3forms.com>, en la configuración del formulario:
-   - **Activa hCaptcha** (obligatorio: la web siempre envía el token del captcha y Web3Forms lo verifica en su servidor).
-   - Opcional: restringe el envío a tu dominio y configura respuesta automática o emails en copia.
-4. Prueba un envío desde la web publicada y comprueba que llega (mira también la carpeta de spam la primera vez).
+3. En EmailJS, plantilla «Solicitud web» → **Settings** → activa **Enable reCAPTCHA V2 verification** y pega la **clave secreta**.
 
-Cómo llega cada mensaje:
-- **Asunto:** `[Tipo · Localidad · IDIOMA] Nombre` (p. ej. `[Aerotermia · Irun · ES] Ane Etxeberria`) para clasificarlos de un vistazo.
-- **Campos:** tipo de instalación, nombre, teléfono, email, localidad, mensaje, idioma de la página y la fecha/hora en que se aceptó la política de privacidad (prueba del consentimiento).
+Con esto EmailJS rechaza cualquier envío sin captcha válido, incluida la respuesta automática. Así nadie puede usar tu cuenta para mandar correos a terceros.
 
-Límites: el plan gratuito de Web3Forms permite un número limitado de envíos al mes (consulta su web); para un negocio local suele sobrar.
+### 2.5. Datos de EmailJS en la web
+Abre `js/main.js` y rellena:
+```js
+const EMAILJS = {
+  PUBLIC_KEY: "tu public key",
+  SERVICE_ID: "service_xxxxxxx",
+  TEMPLATE_ID: "template_xxxxxxx",
+};
+```
+Son datos públicos, pensados para ir en el código de la web. Lo que protege el envío es el captcha y la lista de dominios permitidos.
 
-### Email con tu dominio (`info@tu-dominio.com`)
+Variables que envía la web (por si quieres modificar las plantillas):
 
-Web3Forms solo *envía* a un buzón; para tener un correo con el dominio propio necesitas un servicio de correo, por ejemplo:
+| Variable | Contenido |
+|----------|-----------|
+| `name`, `telefono`, `email`, `localidad`, `message` | Datos del formulario (`message` = «—» si está vacío) |
+| `tipo` | Tipo de instalación, siempre en castellano (para la empresa) |
+| `tipo_cliente` | Tipo de instalación en el idioma del cliente |
+| `idioma`, `idioma_codigo`, `lang` | «Español» / «ES» / «es» |
+| `fecha` | Fecha y hora de la solicitud (hora de Madrid) |
+| `privacidad` | Prueba del consentimiento: «Aceptada — fecha ISO» |
+| `c_*` | Textos traducidos del correo al cliente |
+
+### 2.6. Email con tu dominio (`info@tu-dominio.com`)
+Para tener un correo con el dominio propio necesitas un servicio de correo, por ejemplo:
 - El que incluya tu proveedor de dominio/hosting.
 - Google Workspace o Microsoft 365 (de pago).
 - Zoho Mail (tiene plan gratuito para pocos usuarios).
 
-Configura los registros DNS que te indique el proveedor (MX, SPF, DKIM y DMARC) para que el correo no acabe en spam. Usa ese mismo email en Web3Forms, en las portadas y en `privacidad.html`.
+Configura los registros DNS que te indique el proveedor (MX, SPF, DKIM y DMARC) para que los correos no acaben en spam. Conecta ese buzón como servicio en EmailJS (2.1): así la confirmación le llega al cliente desde `info@tu-dominio.com` y no desde un Gmail. Usa ese mismo email en las portadas, en `emails/confirmacion-cliente.html` y en `privacidad.html`.
 
 ---
 
@@ -183,8 +247,8 @@ Cuando cambies contenido, actualiza `<lastmod>` en `sitemap.xml`.
 - [ ] Las tres portadas (`/`, `/eu/`, `/fr/`) cargan y el selector de idioma funciona.
 - [ ] Aparece el banner de cookies la primera vez; *Aceptar todas*, *Rechazar todas* y *Configurar cookies* (pie) funcionan.
 - [ ] Con cookies aceptadas, la visita aparece en GA4 → Tiempo real. Con cookies rechazadas, no se carga `googletagmanager.com` (pestaña *Red* del navegador).
-- [ ] El captcha aparece en el formulario, en el idioma de la página y en modo claro/oscuro.
-- [ ] Un envío de prueba llega al email con el asunto correcto, y aparece el evento `generate_lead` en GA4.
+- [ ] El captcha («No soy un robot») aparece en el formulario, en el idioma de la página y en modo claro/oscuro.
+- [ ] Un envío de prueba desde cada idioma: te llega el aviso con el asunto correcto, al cliente le llega la confirmación en su idioma, y aparece el evento `generate_lead` en GA4.
 - [ ] Los enlaces de teléfono y email abren la llamada / el correo.
 - [ ] Las páginas de privacidad y cookies no tienen ningún `[corchete]` pendiente.
 - [ ] Se ve bien en móvil.
@@ -195,9 +259,10 @@ Cuando cambies contenido, actualiza `<lastmod>` en `sitemap.xml`.
 
 | Síntoma | Causa probable |
 |---------|----------------|
-| «Falta configurar la clave de Web3Forms» | `WEB3FORMS_KEY` sigue como `TU_ACCESS_KEY` en `js/main.js`. |
-| El formulario da error al enviar | hCaptcha no activado en el panel de Web3Forms, clave incorrecta o límite mensual superado. |
+| «Falta configurar EmailJS» | Algún valor de `EMAILJS` en `js/main.js` sigue como `TU_...`, o el SDK de EmailJS no ha cargado (bloqueador). |
+| El formulario da error al enviar | Mira la consola (`[formulario] EmailJS: …`). Causas típicas: reCAPTCHA no activado o con clave secreta errónea en la plantilla, IDs incorrectos, dominio no permitido o límite mensual agotado. |
 | «Envío demasiado rápido» | Antispam: hay que esperar unos segundos tras cargar la página. |
-| No aparece el captcha | Bloqueador de anuncios, o la página abierta con `file://` en vez de un servidor. |
+| No aparece el captcha | `RECAPTCHA_SITEKEY` sin configurar, dominio no añadido en la consola de reCAPTCHA, bloqueador de anuncios o página abierta con `file://`. |
+| Al cliente no le llega la confirmación | Auto-Reply no activado o «To Email» distinto de `{{email}}`; revisa también su carpeta de spam. |
 | GA4 no registra visitas | `GA_ID` sin configurar, cookies analíticas no aceptadas o bloqueador de anuncios. |
-| Los mensajes llegan a spam | Falta SPF/DKIM/DMARC en el dominio de correo, o añade el remitente de Web3Forms a contactos. |
+| Los correos llegan a spam | Falta SPF/DKIM/DMARC en el dominio de correo, o el servicio de EmailJS usa un Gmail personal en vez del buzón del dominio. |

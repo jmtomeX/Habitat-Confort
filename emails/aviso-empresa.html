@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<!--
+  PLANTILLA 1 · AVISO A LA EMPRESA (lo recibe Habitat Confort con cada solicitud)
+  Se pega en EmailJS → Email Templates → plantilla «Solicitud web» → Content → Edit Content → Code.
+  Las {{variables}} las rellena js/main.js al enviar el formulario.
+  Diseño con tablas y estilos en línea: es lo que entienden Gmail y Outlook.
+-->
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="supported-color-schemes" content="dark">
+  <title>Nueva solicitud · Habitat Confort</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* Solo para clientes que lo admiten; lo esencial va en línea */
+    @media (max-width: 620px) {
+      .col { display: block !important; width: 100% !important; text-align: left !important; padding: 0 0 12px !important; }
+      .titular { font-size: 40px !important; }
+      .px { padding-left: 22px !important; padding-right: 22px !important; }
+    }
+    a { color: #ffc23d; }
+  </style>
+</head>
+<body style="margin:0; padding:0; background:#0b1512;">
+  <!-- Texto de vista previa en la bandeja de entrada -->
+  <div style="display:none; max-height:0; overflow:hidden; opacity:0;">{{name}} · {{telefono}} · {{localidad}} — {{tipo}}</div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#0b1512" style="background:#0b1512;">
+    <tr>
+      <td align="center" style="padding:32px 12px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" style="width:100%; max-width:600px; font-family:Inter, Arial, Helvetica, sans-serif; color:#eef3ef;">
+
+          <!-- Logo -->
+          <tr>
+            <td align="center" style="padding:0 0 24px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td valign="middle" style="font-size:0; line-height:0;"><div style="width:26px; height:26px; background:#ffc23d; border-radius:13px;"></div></td>
+                  <td style="padding-left:10px; font-family:Anton, Impact, 'Arial Narrow', sans-serif; font-size:24px; letter-spacing:1px; text-transform:uppercase; color:#ffffff;">
+                    Habitat <span style="color:#ffc23d;">Confort</span>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Cabecera con foto -->
+          <tr>
+            <td align="center" bgcolor="#0c1f1a" background="https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1200&h=560&q=70"
+                style="background-color:#0c1f1a; background-image:linear-gradient(rgba(8,20,16,.72), rgba(8,20,16,.88)), url('https://images.unsplash.com/photo-1613665813446-82a78c468a1d?auto=format&fit=crop&w=1200&h=560&q=70'); background-size:cover; background-position:center; border-radius:16px; padding:44px 24px 40px;">
+              <div style="font-size:13px; font-weight:700; letter-spacing:3px; text-transform:uppercase; color:#ffc23d;">Nueva solicitud web</div>
+              <div class="titular" style="margin-top:14px; font-family:Anton, Impact, 'Arial Narrow', sans-serif; font-size:50px; line-height:1.05; text-transform:uppercase; color:#fff4dc;">{{tipo}}</div>
+              <div style="margin-top:12px; font-size:17px; color:#ffffff;">{{localidad}} &nbsp;·&nbsp; {{idioma_codigo}}</div>
+            </td>
+          </tr>
+
+          <!-- Datos del cliente -->
+          <tr>
+            <td class="px" style="padding:30px 40px 6px;">
+              <p style="margin:0 0 18px; font-size:17px; line-height:1.6; color:#eef3ef;">
+                <b style="color:#ffffff;">{{name}}</b> ha pedido presupuesto desde la web. Estos son sus datos:
+              </p>
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#13211c; border:1px solid #22342d; border-radius:12px;">
+                <tr>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:13px; color:#a3b2aa; width:120px;">Nombre</td>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:15px; font-weight:600; color:#ffffff;">{{name}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:13px; color:#a3b2aa;">Teléfono</td>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:15px; font-weight:600;"><a href="tel:{{telefono}}" style="color:#ffc23d; text-decoration:none;">{{telefono}}</a></td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:13px; color:#a3b2aa;">Email</td>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:15px; font-weight:600;"><a href="mailto:{{email}}" style="color:#ffc23d; text-decoration:none;">{{email}}</a></td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:13px; color:#a3b2aa;">Localidad</td>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:15px; font-weight:600; color:#ffffff;">{{localidad}}</td>
+                </tr>
+                <tr>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:13px; color:#a3b2aa;">Idioma</td>
+                  <td style="padding:14px 18px; border-bottom:1px solid #22342d; font-size:15px; font-weight:600; color:#ffffff;">{{idioma}}</td>
+                </tr>
+                <tr>
+                  <td valign="top" style="padding:14px 18px; font-size:13px; color:#a3b2aa;">Mensaje</td>
+                  <td style="padding:14px 18px; font-size:15px; line-height:1.6; color:#eef3ef; white-space:pre-line;">{{message}}</td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Botones -->
+          <tr>
+            <td align="center" style="padding:30px 24px 8px;">
+              <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="center" bgcolor="#f7a21b" style="border-radius:10px; background:#f7a21b; background-image:linear-gradient(90deg, #ffc23d, #f28a0c);">
+                    <a href="tel:{{telefono}}" style="display:inline-block; padding:15px 30px; font-size:16px; font-weight:700; color:#14211c; text-decoration:none; border-radius:10px;">Llamar a {{name}}</a>
+                  </td>
+                </tr>
+              </table>
+              <p style="margin:14px 0 0; font-size:14px;">
+                <a href="mailto:{{email}}?subject=Tu%20presupuesto%20de%20Habitat%20Confort" style="color:#ffc23d;">o responder por email</a>
+              </p>
+            </td>
+          </tr>
+
+          <!-- Separador + pie a dos columnas -->
+          <tr>
+            <td class="px" style="padding:30px 40px 0;">
+              <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-top:1px solid #22342d; border-bottom:1px solid #22342d;">
+                <tr>
+                  <td class="col" width="50%" valign="top" style="padding:20px 0; font-size:13px; line-height:1.6; color:#a3b2aa;">
+                    Recibida el {{fecha}}<br>
+                    Formulario de la web
+                  </td>
+                  <td class="col" width="50%" valign="top" align="right" style="padding:20px 0; font-size:13px; line-height:1.6; color:#a3b2aa; text-align:right;">
+                    Política de privacidad:<br>
+                    {{privacidad}}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <tr>
+            <td class="px" style="padding:18px 40px 0; font-size:12px; line-height:1.6; color:#6f8178;">
+              Este aviso se genera automáticamente cuando alguien rellena el formulario de presupuesto. Al pulsar «Responder» contestas directamente al cliente.
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
