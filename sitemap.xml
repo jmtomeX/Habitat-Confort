@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mapa del sitio para Google y Bing. Sustituye tu-dominio.com por tu dominio real.
+     Cada portada indica sus versiones en los otros idiomas (hreflang). -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.tu-dominio.com/</loc>
+    <lastmod>2026-11-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.tu-dominio.com/"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://www.tu-dominio.com/eu/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.tu-dominio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.tu-dominio.com/"/>
+  </url>
+  <url>
+    <loc>https://www.tu-dominio.com/eu/</loc>
+    <lastmod>2026-11-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.tu-dominio.com/"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://www.tu-dominio.com/eu/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.tu-dominio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.tu-dominio.com/"/>
+  </url>
+  <url>
+    <loc>https://www.tu-dominio.com/fr/</loc>
+    <lastmod>2026-11-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.tu-dominio.com/"/>
+    <xhtml:link rel="alternate" hreflang="eu" href="https://www.tu-dominio.com/eu/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.tu-dominio.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.tu-dominio.com/"/>
+  </url>
+</urlset>

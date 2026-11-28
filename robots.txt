@@ -1,0 +1,6 @@
+# Permitir el rastreo de toda la web
+User-agent: *
+Allow: /
+
+# Sustituye tu-dominio.com por tu dominio real
+Sitemap: https://www.tu-dominio.com/sitemap.xml
