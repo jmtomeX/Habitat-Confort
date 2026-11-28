@@ -395,6 +395,11 @@ footer a:hover { color: var(--glow); }
 
 .captcha { min-height: 78px; }   /* reserva el hueco del widget para que no salte el diseño */
 .captcha--error { min-height: 0; }
+/* Aviso mientras falta la clave de reCAPTCHA (solo durante la configuración) */
+.captcha--pendiente {
+  min-height: 0; padding: 12px 14px; border: 1px dashed var(--error); border-radius: 10px;
+  font-size: .9rem; color: var(--error);
+}
 
 .legal-info {
   font-size: .78rem; line-height: 1.5; color: var(--muted);

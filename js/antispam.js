@@ -43,7 +43,11 @@
   function cargarScript() {
     if (!configurado()) {
       console.info("[antispam] Falta la clave de sitio de reCAPTCHA (RECAPTCHA_SITEKEY en js/antispam.js).");
-      contenedor?.classList.add("captcha--error");
+      // Aviso visible mientras se configura la web (desaparece al poner la clave)
+      if (contenedor) {
+        contenedor.classList.add("captcha--pendiente");
+        contenedor.textContent = "reCAPTCHA sin configurar: falta RECAPTCHA_SITEKEY en js/antispam.js.";
+      }
       return;
     }
     // El idioma se fija al cargar el script (cada idioma tiene su propia página)
