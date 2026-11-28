@@ -1,5 +1,5 @@
 /* =========================================================
-   Páginas legales (privacidad.html y cookies.html)
+   Páginas legales (privacidad.html, cookies.html y mentions-legales.html)
    Muestra el texto en el idioma elegido (mismo criterio que la
    portada) y comparte la elección con ella.
    Cada <article data-doc="xx" data-titulo="..."> es un idioma.
@@ -35,6 +35,7 @@
     const PORTADAS = { es: "index.html", eu: "eu/index.html", fr: "fr/index.html" };
     document.querySelectorAll("[data-inicio]").forEach((a) => { a.href = PORTADAS[idioma]; });
     document.querySelectorAll("[data-privacidad]").forEach((a) => { a.href = `privacidad.html?lang=${idioma}`; });
+    document.querySelectorAll("[data-mentions]").forEach((a) => { a.href = `mentions-legales.html?lang=${idioma}`; });
 
     if (window.Tema) Tema.actualizarBoton();
     document.dispatchEvent(new CustomEvent("idiomacambiado", { detail: idioma }));

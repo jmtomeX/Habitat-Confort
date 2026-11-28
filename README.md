@@ -17,6 +17,7 @@ eu/index.html       Portada en euskera
 fr/index.html       Portada en francés
 privacidad.html     Política de privacidad (ES / EU / FR en la misma página)
 cookies.html        Política de cookies (ES / EU / FR en la misma página)
+mentions-legales.html  Mentions légales / aviso legal (ES / EU / FR en la misma página)
 css/                estilos.css (web), privacidad.css y cookies.css (páginas legales)
 js/main.js          Formulario de contacto  → aquí van los datos de EmailJS
 js/cookies.js       Banner de cookies + GA4 → aquí va el ID de Google Analytics
@@ -43,8 +44,8 @@ favicon.svg, robots.txt, sitemap.xml
 | 6 | Teléfono real (sustituir `+34 600 000 000`) | Las 3 portadas y `emails/confirmacion-cliente.html` |
 | 7 | Email real (sustituir `info@tu-dominio.com`) | Las 3 portadas y `emails/confirmacion-cliente.html` |
 | 8 | Dirección (sustituir `[Calle y número]`, código postal) | Las 3 portadas (bloque JSON-LD y pie) y `emails/confirmacion-cliente.html` |
-| 9 | Datos de la empresa entre `[corchetes]` | `privacidad.html` y `cookies.html` (3 idiomas cada una) |
-| 10 | Revisión legal de los textos | `privacidad.html`, `cookies.html` |
+| 9 | Datos de la empresa entre `[corchetes]` (SIREN, RCS, IVA, hosting, mediador…) | `mentions-legales.html`, `privacidad.html` y `cookies.html` (3 idiomas cada una) |
+| 10 | Revisión legal de los textos (derecho francés) | `mentions-legales.html`, `privacidad.html`, `cookies.html` |
 | 11 | Probar formulario, banner de cookies y Analytics en la web publicada | — |
 
 Los pasos están explicados abajo.
@@ -170,7 +171,7 @@ GA4 **solo se carga si el visitante acepta las cookies analíticas** en el banne
    const GA_ID = "G-ABC123DEF4";
    ```
 4. Recomendado en **Administrar**:
-   - **Configuración de datos → Retención de datos:** pon *14 meses* (es el valor que aparece en `cookies.html`; si eliges otro, cambia el texto).
+   - **Configuración de datos → Retención de datos:** pon *14 meses* (es el valor que aparece en `cookies.html` y está dentro del máximo de 25 meses que admite la CNIL; si eliges otro, cambia el texto).
    - **Configuración de datos → Recogida de datos:** deja desactivadas las *Señales de Google* (la web ya las desactiva en el código).
    - **Filtros de datos:** puedes excluir tu propio tráfico interno.
 5. Marca como **evento clave** (conversión) `generate_lead` en *Administrar → Eventos*.
@@ -209,8 +210,26 @@ Truco para no dejarte nada:
 grep -rn -E "tu-dominio|600 ?000 ?000|600000000|\[Calle" --include=*.html --include=*.xml --include=*.txt .
 ```
 
-### Textos legales
-En `privacidad.html` y `cookies.html` rellena todo lo marcado entre `[corchetes]` (aparece resaltado en amarillo), en los tres idiomas: razón social, NIF, dirección completa, email de privacidad y plazos de conservación. Que lo revise un profesional antes de publicar.
+### Textos legales (derecho francés)
+La empresa está establecida en **Francia**, así que los textos legales se basan en el RGPD, la ley francesa n.º 78-17 *Informatique et Libertés*, la LCEN y el *Code de la consommation*. La autoridad de control es la **CNIL** (<https://www.cnil.fr>).
+
+| Página | Qué contiene | Qué rellenar (entre `[corchetes]`, resaltado en amarillo, en los 3 idiomas) |
+|--------|--------------|------------------------------------------------------------------------------|
+| `mentions-legales.html` | *Mentions légales* (obligatorias en Francia, LCEN) | Razón social, forma jurídica, capital social, domicilio social, **SIREN** (9 cifras), inscripción en el RCS o en el *Répertoire des métiers*, n.º de IVA intracomunitario (`FR…`), teléfono, email, director de la publicación, **hosting** (nombre, dirección y teléfono), seguro decenal (*assurance décennale*) y **mediador de consumo** |
+| `privacidad.html` | Política de privacidad (RGPD + *Informatique et Libertés*) | Razón social, SIREN, dirección, email de privacidad y plazo de conservación |
+| `cookies.html` | Política de cookies (art. 82 *Informatique et Libertés* + directrices de la CNIL) | Plazo de conservación de Google Analytics |
+
+Puntos que ya cumple la web según las reglas de la CNIL:
+- Rechazar las cookies es tan fácil como aceptarlas (mismo nivel en el banner), y Google Analytics no se carga sin consentimiento.
+- La elección del visitante se guarda **6 meses** (`DURACION_DIAS` en `js/cookies.js`) y después se vuelve a preguntar.
+- Las cookies de Google Analytics caducan a los **13 meses** como máximo (`cookie_expires` en `js/cookies.js`).
+- Los derechos incluyen las directrices *post mortem* (art. 85 *Informatique et Libertés*) y la reclamación ante la CNIL.
+
+A tener en cuenta:
+- **Mediador de consumo:** las empresas que venden a particulares deben adherirse a uno y mostrarlo (art. L.612-1 del *Code de la consommation*). Si aún no tenéis, hay que contratarlo.
+- **Plazo de conservación de solicitudes:** la CNIL suele admitir hasta 3 años desde el último contacto con un posible cliente; el texto propone `[12 meses]`. Elegid el vuestro.
+- **reCAPTCHA:** figura como cookie necesaria. La CNIL no lo ha declarado exento de consentimiento de forma expresa; que lo valore el profesional que revise los textos.
+- Que un profesional (abogado o asesor RGPD en Francia) revise los textos antes de publicar.
 
 ### Imágenes
 Las fotos se cargan desde Unsplash (también la imagen para redes sociales `og:image`). Lo ideal es sustituirlas por fotos propias de instalaciones reales: guárdalas en una carpeta `img/` (formato WebP o JPG optimizado) y cambia las rutas.
@@ -250,7 +269,7 @@ Cuando cambies contenido, actualiza `<lastmod>` en `sitemap.xml`.
 - [ ] El captcha («No soy un robot») aparece en el formulario, en el idioma de la página y en modo claro/oscuro.
 - [ ] Un envío de prueba desde cada idioma: te llega el aviso con el asunto correcto, al cliente le llega la confirmación en su idioma, y aparece el evento `generate_lead` en GA4.
 - [ ] Los enlaces de teléfono y email abren la llamada / el correo.
-- [ ] Las páginas de privacidad y cookies no tienen ningún `[corchete]` pendiente.
+- [ ] Las páginas de aviso legal, privacidad y cookies no tienen ningún `[corchete]` pendiente, y el enlace «Aviso legal» del pie funciona en los 3 idiomas.
 - [ ] Se ve bien en móvil.
 
 ---

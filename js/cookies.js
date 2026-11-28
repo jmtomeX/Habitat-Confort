@@ -2,8 +2,8 @@
    COOKIES: consentimiento + Google Analytics 4
    - Muestra el aviso de cookies hasta que el visitante decide.
    - Google Analytics SOLO se carga si se aceptan las analíticas.
-   - Rechazar es tan fácil como aceptar (guía de cookies de la AEPD).
-   - La elección se guarda 12 meses; después se vuelve a preguntar.
+   - Rechazar es tan fácil como aceptar (directrices de cookies de la CNIL).
+   - La elección se guarda 6 meses (recomendación de la CNIL); después se vuelve a preguntar.
    - El enlace «Configurar cookies» del pie permite cambiarla siempre.
    Se usa en todas las páginas: /, /eu/, /fr/, privacidad.html y cookies.html.
    ========================================================= */
@@ -15,7 +15,7 @@
 
   const NOMBRE_COOKIE = "habitat_consent";
   const VERSION = 1;           // súbela si cambias las categorías: se volverá a preguntar
-  const DURACION_DIAS = 365;
+  const DURACION_DIAS = 182;  // 6 meses, como recomienda la CNIL
 
   /* ===== Textos en los tres idiomas ===== */
   const TEXTOS = {
@@ -37,6 +37,7 @@
       pieConfig: "Configurar cookies",
       piePolitica: "Política de cookies",
       piePrivacidad: "Política de privacidad",
+      pieMentions: "Aviso legal",
     },
     eu: {
       titulo: "Cookieak erabiltzen ditugu",
@@ -56,6 +57,7 @@
       pieConfig: "Cookieak konfiguratu",
       piePolitica: "Cookie-politika",
       piePrivacidad: "Pribatutasun-politika",
+      pieMentions: "Lege-oharra",
     },
     fr: {
       titulo: "Nous utilisons des cookies",
@@ -75,6 +77,7 @@
       pieConfig: "Gérer les cookies",
       piePolitica: "Politique de cookies",
       piePrivacidad: "Politique de confidentialité",
+      pieMentions: "Mentions légales",
     },
   };
 
@@ -131,7 +134,8 @@
       analytics_storage: "granted",
     });
     gtag("js", new Date());
-    gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+    // cookie_expires: la CNIL limita la vida de las cookies a 13 meses (390 días en segundos)
+    gtag("config", GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_expires: 33696000 });
 
     const s = document.createElement("script");
     s.async = true;
